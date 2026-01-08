@@ -1,0 +1,44 @@
+name: Java CI/CD
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up JDK 17
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+        
+    - name: Build EurekaServer
+      run: mvn -f EurekaServer/pom.xml clean package -DskipTests
+      
+    - name: Build ConfigServer
+      run: mvn -f ConfigServer/pom.xml clean package -DskipTests
+      
+    - name: Build AuthService
+      run: mvn -f AuthService/pom.xml clean package -DskipTests
+      
+    - name: Build GatewayServer
+      run: mvn -f GatewayServer/pom.xml clean package -DskipTests
+      
+    - name: Build GestionEtudiants
+      run: mvn -f GestionEtudiants/pom.xml clean package -DskipTests
+      
+    - name: Build GestionProf
+      run: mvn -f Microservice-de-Asma---Gestion-des-profs/pom.xml clean package -DskipTests
+      
+    - name: Build GestionClasses
+      run: mvn -f GestionClasses/pom.xml clean package -DskipTests
+      
+    - name: Build GestionSurveillants
+      run: mvn -f gestion_des_surveillants/pom.xml clean package -DskipTests

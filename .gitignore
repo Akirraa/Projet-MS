@@ -1,0 +1,38 @@
+# Java
+**/target/
+**/*.class
+**/*.jar
+**/*.war
+**/*.ear
+**/*.log
+**/*.sh
+**/*.bat
+
+# Maven
+**/build/
+.mvn/
+mvnw
+mvnw.cmd
+
+# Node / JS
+**/node_modules/
+**/dist/
+**/build/
+.eslintcache
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+.DS_Store
+
+# Docker
+**/*.tar
+**/*.tar.gz
+
+# Project Specific
+**/h2/
+**/data/
+class.json

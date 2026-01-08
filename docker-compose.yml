@@ -1,0 +1,111 @@
+services:
+  eurekaserver:
+    build: ./EurekaServer
+    ports:
+      - "8761:8761"
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8761/actuator/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  gateway:
+    build: ./GatewayServer
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+    depends_on:
+      eurekaserver:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:9090/actuator/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gestionetudiants:
+    build: ./GestionEtudiants
+    restart: unless-stopped
+    depends_on:
+      eurekaserver:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8085/actuator/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gestionprofs:
+    build: ./Microservice-de-Asma---Gestion-des-profs
+    restart: unless-stopped
+    depends_on:
+      eurekaserver:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8082/actuator/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gestionsurveillants:
+    build: ./gestion_des_surveillants
+    restart: unless-stopped
+    depends_on:
+      eurekaserver:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8096/actuator/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gestionclasses:
+    build: ./GestionClasses
+    restart: unless-stopped
+    depends_on:
+      eurekaserver:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8086/actuator/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    restart: unless-stopped
+
+  client:
+    build: ./client-ui
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client-ui:/app
+      - /app/node_modules
+    restart: unless-stopped
+    depends_on:
+      gateway:
+        condition: service_started

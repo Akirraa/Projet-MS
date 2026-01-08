@@ -1,0 +1,33 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'eureka'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['eurekaserver:8761']
+
+  - job_name: 'gateway'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['gateway:9090']
+
+  - job_name: 'gestionetudiants'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['gestionetudiants:8085']
+
+  - job_name: 'gestionprof'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['gestionprofs:8082']
+
+  - job_name: 'gestion_des_surveillants'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['gestionsurveillants:8096']
+
+  - job_name: 'gestionclasses'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['gestionclasses:8086']
